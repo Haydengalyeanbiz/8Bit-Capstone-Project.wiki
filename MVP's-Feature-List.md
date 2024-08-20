@@ -5,7 +5,7 @@
 * Logged-in users can create, view, edit, and delete reviews.
 ### **3. Wishlist**
 * Logged-in users have a wishlist.
-* Logged-in users can add, remove from their wishlist.
+* Logged-in users can add and remove from their wishlist.
 ### **4. Shopping-cart**
 * Logged-in users can add and remove other listings from their cart.
 * Logged-in users can view their cart and what is in their cart.
