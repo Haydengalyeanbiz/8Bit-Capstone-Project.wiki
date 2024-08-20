@@ -14,4 +14,4 @@
 ### **Stripe purchasing**
 * Logged-in users can purchase listings using stripe in their cart.
 ### **Search**
-*Logged-in users can search for certain listings.
+* Logged-in users can search for certain listings.
