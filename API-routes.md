@@ -100,3 +100,58 @@
     }
 }
 ```
+
+## Update a Listing
+- Endpoint: "/<int:id>/edit"
+- Method: PUT
+- Description: Updates an existing listing. Requires authentication and ownership of the listing.
+- Request Body:
+> * title (string) - The title of the listing (required).
+> * description (string) - The description of the listing (required).
+> * price (float) - The price of the listing (required).
+> * quantity (integer) - The quantity available for the listing (required).
+> * image (file) - An image file for the listing (required).
+> * categories (array of integers) - IDs of categories to associate with the listing (optional).
+-Response: 
+```json
+{
+    "id": 1,
+    "user_id": 1,
+    "title": "Updated Listing Title",
+    "description": "Updated description",
+    "price": 150,
+    "quantity": 20,
+    "image_url": "https://example.com/new_image.jpg",
+    "categories" : ["Xbox"]
+}
+```
+- Error Response: 
+- 403 user is not the owner
+```json
+{
+    "error": "Unauthorized"
+}
+```
+- 404 listing is not found: 
+```json
+{
+    "error": "Listing not found"
+}
+```
+## Delete a Listing
+- Endpoint: "/<int:id>"
+- Method: DELETE
+- Description: Deletes an existing listing. Requires authentication and ownership of the listing.
+-Response:
+```json
+{
+    "message": "Listing deleted successfully"
+}
+```
+- Error Response: 
+- 404 listing is not found: 
+```json 
+{
+    "error": "Listing not found"
+}
+```
