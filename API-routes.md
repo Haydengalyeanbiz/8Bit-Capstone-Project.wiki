@@ -72,12 +72,12 @@
 - Method: POST
 - Description: Creates a new listing. Requires authentication.
 - Request Body:
-* title (string) - The title of the listing (required).
-* description (string) - The description of the listing (required).
-* price (float) - The price of the listing (required).
-* quantity (integer) - The quantity available for the listing (required).
-* image (file) - An image file for the listing (required).
-* categories (array of integers) - IDs of categories to associate with the listing (optional).
+** title (string) - The title of the listing (required).
+** description (string) - The description of the listing (required).
+** price (float) - The price of the listing (required).
+** quantity (integer) - The quantity available for the listing (required).
+** image (file) - An image file for the listing (required).
+** categories (array of integers) - IDs of categories to associate with the listing (optional).
 - Response: 
 ```json
 {
