@@ -156,174 +156,28 @@
 }
 ```
 # Reviews
-Endpoints
-1. Create a Review
-Endpoint: POST /<int:listing_id>
 
-Method: POST
-
-Description: Allows an authenticated user to create a review for a specific listing.
-
-Path Parameters:
-
-listing_id (integer) - The ID of the listing being reviewed.
-Request Body:
-
-rating (integer) - The rating for the listing (required).
-comment (string) - The comment about the listing (required).
-Response Example:
-
-json
-Copy code
+## Create a Review
+- Endpoint: "/<int:listing_id>"
+- Method: POST
+- Description: Allows an authenticated user to create a review for a specific listing.
+- Response: 
+```json
 {
     "id": 1,
     "user_id": 1,
     "listing_id": 1,
     "rating": 5,
-    "comment": "Great listing!",
-    ...
+    "comment": "Great listing!"
 }
-Error Response:
-
-400 if validation fails:
-json
-Copy code
+```
+- Error Response:
+- 400 if validation fails:
+```json
 {
     "errors": {
         "rating": ["Rating is required"],
         "comment": ["Comment is required"]
     }
 }
-2. Get All Reviews for a Listing
-Endpoint: GET /<int:listing_id>
-
-Method: GET
-
-Description: Retrieves all reviews associated with a specific listing.
-
-Path Parameters:
-
-listing_id (integer) - The ID of the listing whose reviews are being fetched.
-Response Example:
-
-json
-Copy code
-{
-    "reviews": [
-        {
-            "id": 1,
-            "user_id": 1,
-            "listing_id": 1,
-            "rating": 5,
-            "comment": "Great product!",
-            ...
-        },
-        ...
-    ]
-}
-3. Update a Review
-Endpoint: PUT /<int:review_id>
-
-Method: PUT
-
-Description: Updates an existing review. The user must be authenticated and the owner of the review.
-
-Path Parameters:
-
-review_id (integer) - The ID of the review to be updated.
-Request Body:
-
-rating (integer) - The new rating for the listing (optional).
-comment (string) - The new comment about the listing (optional).
-Response Example:
-
-json
-Copy code
-{
-    "id": 1,
-    "user_id": 1,
-    "listing_id": 1,
-    "rating": 4,
-    "comment": "Good product, but could be better.",
-    ...
-}
-Error Responses:
-
-403 if the user is not the owner:
-json
-Copy code
-{
-    "error": "Unauthorized"
-}
-404 if the review is not found:
-json
-Copy code
-{
-    "error": "Review not found"
-}
-400 if validation fails:
-json
-Copy code
-{
-    "errors": {
-        "rating": ["Rating must be between 1 and 5"]
-    }
-}
-4. Get All Reviews by a User
-Endpoint: GET /user/<int:user_id>
-
-Method: GET
-
-Description: Retrieves all reviews created by a specific user.
-
-Path Parameters:
-
-user_id (integer) - The ID of the user whose reviews are being fetched.
-Response Example:
-
-json
-Copy code
-{
-    "reviews": [
-        {
-            "id": 1,
-            "user_id": 1,
-            "listing_id": 1,
-            "rating": 5,
-            "comment": "Great product!",
-            ...
-        },
-        ...
-    ]
-}
-5. Delete a Review
-Endpoint: DELETE /<int:review_id>
-
-Method: DELETE
-
-Description: Deletes a review. The user must be authenticated and the owner of the review.
-
-Path Parameters:
-
-review_id (integer) - The ID of the review to be deleted.
-Response Example:
-
-json
-Copy code
-{
-    "message": "Review deleted"
-}
-Error Responses:
-
-403 if the user is not the owner:
-json
-Copy code
-{
-    "error": "Unauthorized"
-}
-404 if the review is not found:
-json
-Copy code
-{
-    "error": "Review not found"
-}
+```
