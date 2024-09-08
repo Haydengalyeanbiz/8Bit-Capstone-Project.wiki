@@ -1,1 +1,22 @@
 # Listings
+
+## Get All Listings
+- Endpoint: '/'
+- Method: "GET"
+- Description: Retrieves all listings available in the database.
+-Respose: 
+```json
+[
+    {
+        "id": 1,
+        "user_id": 1,
+        "title": "Sample Listing",
+        "description": "A great product",
+        "price": 100,
+        "quantity": 10,
+        "image_url": "https://example.com/image.jpg",
+        ...
+    },
+    ...
+]
+```
