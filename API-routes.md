@@ -15,7 +15,7 @@
         "price": 100,
         "quantity": 10,
         "image_url": "https://example.com/image.jpg",
-        ...
+        "categories" : []
     },
     ...
 ]
