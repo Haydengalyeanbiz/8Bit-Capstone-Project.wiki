@@ -412,3 +412,80 @@
     "error": "Cart not found"
 }
 ```
+
+# Wishlist
+
+## Get User Wishlist
+- Endpoint: "/<int:user_id>"
+- Method: GET
+- Deescriiption: Retrieves the wishlist for the authenticated user. If the wishlist is empty, an empty array is returned.
+- Response:
+```json
+[
+    {
+        "id": 1,
+        "user_id": 1,
+        "listing_id": 1,
+        ...
+    }
+]
+```
+- Error Responses:
+- 403 if the user tries to access another user's wishlist:
+```json
+{
+    "error": "Unauthorized"
+}
+```
+## Add to Wishlist
+- Endpoint: "/add"
+- Method: POST
+- Description: Adds a new item to the authenticated user's wishlist. If the item is already in the wishlist, it returns an error.
+- Response: 
+```json
+{
+    "id": 1,
+    "user_id": 1,
+    "listing_id": 1,
+    ...
+}
+```
+- Error Responses:
+- 400 if the item is already in the wishlist:
+```json
+{
+    "error": "Item already in wishlist"
+}
+```
+- 400 if form validation fails:
+```json
+{
+    "errors": {
+        "listing_id": ["Listing ID is required"]
+    }
+}
+```
+## Delete from Wishlist
+- Endpoint: "/<int:item_id>/delete"
+- Method: DELETE
+- Description: Removes a specific item from the authenticated user's wishlist.
+- Response: 
+```json
+{
+    "id": 1,
+    "message": "Item removed from wishlist"
+}
+```
+- Error Responses:
+- 404 if the wishlist item is not found:
+```json
+{
+    "error": "Wishlist item not found"
+}
+```
+- 403 if the user tries to remove an item that isn't in their own wishlist:
+```json
+{
+    "error": "Unauthorized"
+}
+```
