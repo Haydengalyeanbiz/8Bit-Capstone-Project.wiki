@@ -404,7 +404,8 @@
     "message": "Cart cleared"
 }
 ```
-- Error Responses: 404 if the cart is not found:
+- Error Responses: 
+- 404 if the cart is not found:
 ```json 
 {
     "error": "Cart not found"
