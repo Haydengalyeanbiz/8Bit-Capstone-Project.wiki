@@ -112,7 +112,7 @@
 > * quantity (integer) - The quantity available for the listing (required).
 > * image (file) - An image file for the listing (required).
 > * categories (array of integers) - IDs of categories to associate with the listing (optional).
--Response: 
+- Response: 
 ```json
 {
     "id": 1,
@@ -142,7 +142,7 @@
 - Endpoint: "/<int:id>"
 - Method: DELETE
 - Description: Deletes an existing listing. Requires authentication and ownership of the listing.
--Response:
+- Response:
 ```json
 {
     "message": "Listing deleted successfully"
