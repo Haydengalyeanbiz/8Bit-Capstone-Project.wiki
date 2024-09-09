@@ -364,6 +364,7 @@
 {
     "error": "Unauthorized"
 }
+```
 - 400 if the quantity exceeds available stock:
 ```json
 {
